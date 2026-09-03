@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import NavBar from '../landingComponents/NavBar'
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../config/api';
 
 // Admin user management component - displays all registered users
 const UserList = () => {
@@ -13,7 +14,7 @@ const UserList = () => {
 
   // Fetch all registered users from backend
   const fetchData = async () => {
-    const response = await axios.get('http://localhost:9000/api/admin-user-list');
+    const response = await axios.get(`${API_BASE_URL}/api/admin-user-list`);
     if (response?.data?.code == 200) {
       setData(response?.data?.data)
     }
@@ -61,7 +62,7 @@ const UserList = () => {
                           <img 
                             height="60" 
                             width="100" 
-                            src={`http://localhost:9000/img/${item?.profile}`}
+                            src={item?.profile}
                             className="rounded-circle border shadow-sm"
                             alt="user profile"
                             style={{

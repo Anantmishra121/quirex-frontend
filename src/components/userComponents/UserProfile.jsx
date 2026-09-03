@@ -8,6 +8,7 @@ import * as yup from 'yup';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import NavBar from '../landingComponents/NavBar'
+import { API_BASE_URL } from '../../config/api';
 
 // Form validation schema for user profile updates
 const schema = yup.object().shape({
@@ -57,7 +58,7 @@ const UserProfile = () => {
       formData.append('profile', data.profile[0]);
       formData.append('userId',userData?._id)
 
-      const response = await axios.put('http://localhost:9000/api/user-update', formData, {
+      const response = await axios.put(`${API_BASE_URL}/api/user-update`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

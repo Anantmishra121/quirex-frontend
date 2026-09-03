@@ -5,6 +5,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { MdSquareFoot } from "react-icons/md";
+import { API_BASE_URL } from "../../config/api";
 
 const Property = () => {
   const [listData, setListData] = useState([]);
@@ -36,7 +37,7 @@ const Property = () => {
   const fetchData = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:9000/api/property-list",
+        `${API_BASE_URL}/api/property-list`,
       );
       if (response?.data?.code === 200) setListData(response?.data?.data);
     } catch (error) {
@@ -86,7 +87,7 @@ const Property = () => {
       setLoading(true);
       const numericPrice = parseFloat(price.toString().replace(/[^0-9.]/g, ""));
       const orderResponse = await axios.post(
-        "http://localhost:9000/api/payment/create-order",
+        `${API_BASE_URL}/api/payment/create-order`,
         {
           amount: numericPrice,
           propertyId,
@@ -103,7 +104,7 @@ const Property = () => {
         return;
       }
       const keyResponse = await axios.get(
-        "http://localhost:9000/api/payment/get-razorpay-key",
+        `${API_BASE_URL}/api/payment/get-razorpay-key`,
       );
       const razorpayKey = keyResponse?.data?.data?.key;
       const { orderId, amount, currency, propertyTitle } =
@@ -118,7 +119,7 @@ const Property = () => {
         handler: async function (response) {
           try {
             const verifyResponse = await axios.post(
-              "http://localhost:9000/api/payment/verify-payment",
+              `${API_BASE_URL}/api/payment/verify-payment`,
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
@@ -200,7 +201,7 @@ const Property = () => {
                 {/* Image block */}
                 <div className="relative h-44 overflow-hidden bg-slate-100">
                   <img
-                    src={`http://localhost:9000/img/${item?.pic}`}
+                    src={item?.pic}
                     alt={item?.title || "Property listing"}
                     className="h-full w-full object-cover "
                   />

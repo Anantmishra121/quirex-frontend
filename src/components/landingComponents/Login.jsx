@@ -8,6 +8,7 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom'
 import NavBar from './NavBar';
+import { API_BASE_URL } from '../../config/api';
 
 // Form validation schema for login
 const schema = yup
@@ -29,7 +30,7 @@ const Login = () => {
   const handleLogin = async (data) => {
     try {
       setIsLoading(true);
-      const response = await axios.post('http://localhost:9000/api/login', data)
+      const response = await axios.post(`${API_BASE_URL}/api/login`, data)
       if (response?.data?.code == 200) {
         Swal.fire({
           title: "Success",

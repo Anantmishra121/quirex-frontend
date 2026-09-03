@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import NavBar from '../landingComponents/NavBar'
 import axios from 'axios'
+import { API_BASE_URL } from '../../config/api'
 
 // User purchased properties component - displays list of properties bought by the user
 const UserBoughtList = () => {
@@ -13,7 +14,7 @@ const UserBoughtList = () => {
   // Fetch user's purchased properties from backend
   const fetchData = async () => {
     const UserData = JSON.parse(localStorage.getItem('userInfo'));
-    const response = await axios.post('http://localhost:9000/api/user-bought-list', {
+    const response = await axios.post(`${API_BASE_URL}/api/user-bought-list`, {
       userId: UserData?._id
     })
     if (response?.data?.code == 200) {
@@ -65,7 +66,7 @@ const UserBoughtList = () => {
                           <img 
                             height="60" 
                             width="100" 
-                            src={`http://localhost:9000/img/${item?.pic}`}
+                            src={item?.pic}
                             className="rounded border shadow-sm"
                             alt={item?.title}
                             style={{objectFit: 'cover'}}

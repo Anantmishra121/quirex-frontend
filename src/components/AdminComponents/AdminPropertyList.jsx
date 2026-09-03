@@ -3,6 +3,7 @@ import { FaTrashAlt } from "react-icons/fa";
 import NavBar from '../landingComponents/NavBar'
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../config/api';
 
 // Admin property listing component - manages all properties with delete functionality
 const AdminPropertyList = () => {
@@ -14,7 +15,7 @@ const AdminPropertyList = () => {
 
   // Fetch all properties from backend
   const fetchData = async () => {
-    const response = await axios.get('http://localhost:9000/api/property-list');
+    const response = await axios.get(`${API_BASE_URL}/api/property-list`);
     if (response?.data?.code == 200) {
       setListData(response?.data?.data)
     }
@@ -32,7 +33,7 @@ const AdminPropertyList = () => {
       confirmButtonText: "Yes, delete it!"
     }).then(async (result) => {
       if (result.isConfirmed) {
-        const response = await axios.post('http://localhost:9000/api/delete-property', { _id });
+        const response = await axios.post(`${API_BASE_URL}/api/delete-property`, { _id });
         if (response?.data?.code == 200) {
           Swal.fire({
             title: "Delete Property.",
@@ -95,7 +96,7 @@ const AdminPropertyList = () => {
                     {/* Image Container */}
                     <div className="position-relative overflow-hidden rounded-top-4">
                       <img
-                        src={`http://localhost:9000/img/${item?.pic}`}
+                        src={item?.pic}
                         className="card-img-top w-100 property-image"
                         alt="property"
                         style={{ 

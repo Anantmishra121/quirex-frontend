@@ -7,6 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../config/api';
 
 // Form validation schema for property addition
 const schemaproperty = yup
@@ -36,7 +37,7 @@ const AddProperty = () => {
     formData.append('description', data?.description);
     formData.append('pic', data?.pic[0]);
     
-    const response = await axios.post('http://localhost:9000/api/add-property', formData, {
+    const response = await axios.post(`${API_BASE_URL}/api/add-property`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data'
       }

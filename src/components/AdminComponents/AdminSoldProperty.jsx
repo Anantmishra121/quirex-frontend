@@ -3,6 +3,7 @@ import NavBar from '../landingComponents/NavBar'
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { FaTrashAlt } from "react-icons/fa";
+import { API_BASE_URL } from '../../config/api';
 
 // Admin sold properties component - manages and displays all sold/purchased properties
 const AdminSoldProperty = () => {
@@ -14,7 +15,7 @@ const AdminSoldProperty = () => {
 
   // Fetch all sold properties from backend
   const fetchData = async () => {
-    const response = await axios.get('http://localhost:9000/api/admin-sold-list');
+    const response = await axios.get(`${API_BASE_URL}/api/admin-sold-list`);
     if (response?.data?.code == 200) {
       setData(response?.data?.data)
     }
@@ -32,7 +33,7 @@ const AdminSoldProperty = () => {
       confirmButtonText: "Yes, delete it!"
     }).then(async (result) => {
       if (result.isConfirmed) {
-        const response = await axios.post('http://localhost:9000/api/delete-sold-item', { _id });
+        const response = await axios.post(`${API_BASE_URL}/api/delete-sold-item`, { _id });
         if (response?.data?.code == 200) {
           Swal.fire({
             title: "Delete Property.",
@@ -97,7 +98,7 @@ const AdminSoldProperty = () => {
                           <img 
                             height="60" 
                             width="100" 
-                            src={`http://localhost:9000/img/${item?.pic}`}
+                            src={item?.pic}
                             className="rounded border shadow-sm"
                             alt="property"
                             style={{objectFit: 'cover'}}

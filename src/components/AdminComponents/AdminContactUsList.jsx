@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import NavBar from '../landingComponents/NavBar'
 import axios from 'axios'
+import { API_BASE_URL } from '../../config/api'
 
 // Admin contact queries management component - displays all customer inquiries
 const AdminContactUsList = () => {
@@ -12,7 +13,7 @@ const AdminContactUsList = () => {
 
   // Fetch all contact form submissions from customers
   const fetchData = async () => {
-    const response = await axios.post('http://localhost:9000/api/contact-us-list');
+    const response = await axios.post(`${API_BASE_URL}/api/contact-us-list`);
     if (response?.data?.code == 200) {
       setList(response?.data?.data)
     }

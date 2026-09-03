@@ -9,6 +9,7 @@ import * as yup from 'yup';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 // Form validation rules for contact form
 const schemacontact = yup.object().shape({
@@ -31,7 +32,7 @@ const ContactUs = () => {
   const contactUser = async (data) => {
     try {
       setIsLoading(true);
-      const response = await axios.post('http://localhost:9000/api/contact-us', data);
+      const response = await axios.post(`${API_BASE_URL}/api/contact-us`, data);
       if (response?.data?.code === 200) {
         Swal.fire({
           title: "Success",
